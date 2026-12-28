@@ -1,8 +1,6 @@
-# n8n-lab: n8n บน Docker
+# n8n-lab: งานอัตโนมัติด้วย n8n
 - workflow อยู่ใน workflows/ เป็น JSON
-- แก้แล้ว: ทดสอบใน n8n → export
-→ ตรวจ git diff
-- ห้ามอ่านหรือแก้.env
-- ห้ามใส่ credentials ใน JSON
+- ขอ workflow ให้ตอบเป็น JSON เต็มที่วางใน n8n ได้
+- ห้ามใส่รหัสผ่าน token หรือ credentials ใน JSON
 - ทุกงานผ่าน branch + PR
-- ห้าม docker compose down -v
+- ตอบภาษาไทย ชื่อ node ภาษาอังกฤษ
