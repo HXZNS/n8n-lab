@@ -1,0 +1,193 @@
+[
+  {
+    "updatedAt": "2026-12-28T03:17:15.615Z",
+    "createdAt": "2026-12-28T03:12:59.043Z",
+    "id": "jAwXhlIaFYHDIwaX",
+    "name": "02-daily-news",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 8
+              }
+            ]
+          }
+        },
+        "id": "7754fba5-ca40-4a8d-8545-65119bf26985",
+        "name": "Schedule Trigger",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          -448,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "url": "https://api.spaceflightnewsapi.net/v4/articles/?limit=5",
+          "options": {}
+        },
+        "id": "1d5836ce-7b49-4cb2-99e3-a129ff057672",
+        "name": "Get Articles",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -224,
+          0
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 5000
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "results",
+          "options": {}
+        },
+        "id": "88c6ebbf-fb78-4f7e-8269-f9e01c67dfa0",
+        "name": "Split Articles",
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "fieldsToAggregate": {
+            "fieldToAggregate": [
+              {
+                "fieldToAggregate": "title"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "616a33ae-89e8-496c-a837-be5af8b50ab5",
+        "name": "Collect Titles",
+        "type": "n8n-nodes-base.aggregate",
+        "typeVersion": 1,
+        "position": [
+          224,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "a1f3c2d4-1111-4a6b-9c01-000000000006",
+                "name": "newsText",
+                "value": "={{ $json.title.join('\\n') }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "f91216da-cf46-4e20-834b-35a23bc5e75f",
+        "name": "Combine Titles",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          448,
+          0
+        ]
+      }
+    ],
+    "connections": {
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "node": "Get Articles",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Articles": {
+        "main": [
+          [
+            {
+              "node": "Split Articles",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split Articles": {
+        "main": [
+          [
+            {
+              "node": "Collect Titles",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Collect Titles": {
+        "main": [
+          [
+            {
+              "node": "Combine Titles",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate",
+      "timeSavedMode": "fixed",
+      "callerPolicy": "workflowsFromSameOwner",
+      "availableInMCP": false
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "ddeba240-c8f5-48d2-b914-cc0664d05d1c",
+    "activeVersionId": null,
+    "versionCounter": 2,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-28T03:12:59.051Z",
+        "createdAt": "2026-12-28T03:12:59.051Z",
+        "role": "workflow:owner",
+        "workflowId": "jAwXhlIaFYHDIwaX",
+        "projectId": "veQKvRd92ludrMvc",
+        "project": {
+          "updatedAt": "2026-11-30T03:30:05.908Z",
+          "createdAt": "2026-11-30T03:23:55.759Z",
+          "id": "veQKvRd92ludrMvc",
+          "name": "makham supersour <genermebelxx@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "f01b1156-7f50-4856-bfc9-8f4db9594146"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
